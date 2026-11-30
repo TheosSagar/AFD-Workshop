@@ -6,13 +6,13 @@
     <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Active</th>
-                <th>Actions</th>
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Fee</th>
+                <th scope="col">Difficulty</th>
+                <th scope="col">Active</th>
+                <th scope="col">Actions</th>
             </tr>
         </thead>
 
@@ -26,8 +26,8 @@
                     <td>{{ ucfirst(strtolower($course->difficulty->value)) }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
                     <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        <a href="{{ route('courses.show', $course) }}" class="btn">View</a>
+                        <a href="{{ route('courses.edit', $course) }}" class="btn">Edit</a>
                         <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use App\Enums\Difficulty;
+use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
@@ -13,7 +13,7 @@ class Course extends Model
         'duration',
         'fee',
         'difficulty',
-        'is_active'
+        'is_active',
     ];
 
     protected function casts(): array
@@ -23,5 +23,10 @@ class Course extends Model
             'is_active' => 'boolean',
             'fee' => 'decimal:2',
         ];
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
