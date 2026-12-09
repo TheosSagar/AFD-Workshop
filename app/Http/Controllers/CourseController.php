@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Difficulty;
 use App\Models\Course;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -92,5 +93,29 @@ class CourseController extends Controller
             ],
             'is_active' => 'boolean',
         ];
+    }
+
+    public function search(Request $request): JsonResponse
+    {
+        if (! $request->has('search') && ! $request->has('query')) {
+            $request->validate([
+                'query' => ['required', 'string', 'max:255'],
+            ]);
+        }
+
+        $searchTerm = trim((string) ($request->input('search', $request->input('query', ''))));
+
+        $courses = Course::query()
+            ->latest();
+
+        if ($searchTerm !== '') {
+            $courses->where('name', 'like', "%{$searchTerm}%");
+        }
+
+        if ($request->user()->role !== 'admin') {
+            $courses->whereBelongsTo($request->user());
+        }
+
+        return response()->json($courses->get());
     }
 }
