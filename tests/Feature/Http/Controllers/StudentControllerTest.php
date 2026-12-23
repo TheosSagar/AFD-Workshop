@@ -21,24 +21,33 @@ class StudentControllerTest extends TestCase
             ->assertViewIs('student.list');
     }
 
-    public function test_data_endpoint_returns_the_first_page(): void
+    public function test_data_endpoint_returns_five_students_on_the_first_page(): void
     {
         $user = User::factory()->create();
 
-        for ($number = 1; $number <= 12; $number++) {
-            Student::create([
-                'name' => "Student {$number}",
-                'email' => "student{$number}@example.com",
-                'phone' => "980000{$number}",
-            ]);
-        }
+        $this->createStudents(6);
 
         $response = $this->actingAs($user)
             ->getJson(route('students.data', ['page' => 1]));
 
         $response->assertOk()
-            ->assertJsonCount(10, 'students')
+            ->assertJsonCount(5, 'students')
             ->assertJsonPath('current_page', 1)
+            ->assertJsonPath('last_page', 2);
+    }
+
+    public function test_data_endpoint_returns_remaining_student_on_the_second_page(): void
+    {
+        $user = User::factory()->create();
+
+        $this->createStudents(6);
+
+        $response = $this->actingAs($user)
+            ->getJson(route('students.data', ['page' => 2]));
+
+        $response->assertOk()
+            ->assertJsonCount(1, 'students')
+            ->assertJsonPath('current_page', 2)
             ->assertJsonPath('last_page', 2);
     }
 
@@ -79,5 +88,16 @@ class StudentControllerTest extends TestCase
 
         $response->assertUnprocessable()
             ->assertJsonValidationErrors('page');
+    }
+
+    private function createStudents(int $count): void
+    {
+        for ($number = 1; $number <= $count; $number++) {
+            Student::create([
+                'name' => "Student {$number}",
+                'email' => "student{$number}@example.com",
+                'phone' => "980000{$number}",
+            ]);
+        }
     }
 }

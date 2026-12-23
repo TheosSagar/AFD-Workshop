@@ -1,39 +1,58 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">Students</h1>
+            <p class="mt-2 text-sm text-gray-600">Search and manage student records.</p>
+        </div>
 
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+        <a href="{{ route('students.create') }}"
+            class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+            Create Student
+        </a>
+    </div>
 
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+    <div class="mb-6">
+        <label for="student-search" class="mb-2 block text-sm font-medium text-gray-700">Search Students</label>
         <input
             type="search"
             id="student-search"
             placeholder="Search students..."
+            class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
         >
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th scope="col">ID</th>
-                <th scope="col">Name</th>
-                <th scope="col">Email</th>
-                <th scope="col">Phone</th>
-                <th scope="col">Actions</th>
-            </tr>
-        </thead>
+    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[700px] text-left text-sm">
+                <thead class="bg-gray-100 text-xs font-semibold uppercase tracking-wide text-gray-600">
+                    <tr>
+                        <th scope="col" class="px-4 py-3">ID</th>
+                        <th scope="col" class="px-4 py-3">Name</th>
+                        <th scope="col" class="px-4 py-3">Email</th>
+                        <th scope="col" class="px-4 py-3">Phone</th>
+                        <th scope="col" class="px-4 py-3">Actions</th>
+                    </tr>
+                </thead>
 
-        <tbody id="student-table-body">
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+                <tbody id="student-table-body" class="divide-y divide-gray-200">
+                    <tr>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <div id="student-pagination">
-        <button type="button" id="student-previous" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" disabled>Next</button>
+    <div id="student-pagination" class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="student-previous" disabled
+            class="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50">
+            Previous
+        </button>
+        <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+        <button type="button" id="student-next" disabled
+            class="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50">
+            Next
+        </button>
     </div>
 
     <script>
@@ -50,18 +69,20 @@
 
         function renderStudents(data) {
             if (data.students.length === 0) {
-                return '<tr><td colspan="5">No students found.</td></tr>';
+                return '<tr><td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td></tr>';
             }
 
             return data.students.map(student => `
-                <tr>
-                    <td>${escapeHtml(student.id)}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>
-                        <a href="/students/${encodeURIComponent(student.id)}">View</a>
-                        <a href="/students/${encodeURIComponent(student.id)}/edit">Edit</a>
+                <tr class="hover:bg-gray-50">
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-700">${escapeHtml(student.id)}</td>
+                    <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-700">${escapeHtml(student.email)}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-700">${escapeHtml(student.phone ?? 'Not provided')}</td>
+                    <td class="whitespace-nowrap px-4 py-3">
+                        <div class="flex items-center gap-2">
+                        <a href="/students/${encodeURIComponent(student.id)}" class="rounded-md px-2 py-1 text-sm font-medium text-blue-600 hover:bg-blue-50">View</a>
+                        <a href="/students/${encodeURIComponent(student.id)}/edit" class="rounded-md px-2 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100">Edit</a>
+                        </div>
                     </td>
                 </tr>
             `).join('');
@@ -109,7 +130,7 @@
                 }
 
                 document.querySelector('#student-table-body').innerHTML =
-                    '<tr><td colspan="5">Unable to load students. Please try again.</td></tr>';
+                    '<tr><td colspan="5" class="px-4 py-6 text-center text-red-600">Unable to load students. Please try again.</td></tr>';
                 document.querySelector('#student-next').disabled = true;
                 document.querySelector('#student-previous').disabled = true;
             }

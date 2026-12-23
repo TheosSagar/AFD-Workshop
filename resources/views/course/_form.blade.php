@@ -34,9 +34,7 @@
     required
 />
 
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
-
+<x-form-select name="difficulty" label="Difficulty" required>
     @php
         $selectedDifficulty = old(
             'difficulty',
@@ -44,23 +42,17 @@
         );
     @endphp
 
-    <select id="difficulty" name="difficulty" required>
-        @foreach (\App\Enums\Difficulty::cases() as $level)
-            <option
-                value="{{ $level->value }}"
-                @selected($selectedDifficulty === $level->value)
-            >
-                {{ ucfirst(strtolower($level->value)) }}
-            </option>
-        @endforeach
-    </select>
+    @foreach (\App\Enums\Difficulty::cases() as $level)
+        <option
+            value="{{ $level->value }}"
+            @selected($selectedDifficulty === $level->value)
+        >
+            {{ ucfirst(strtolower($level->value)) }}
+        </option>
+    @endforeach
+</x-form-select>
 
-    @error('difficulty')
-        <p class="error">{{ $message }}</p>
-    @enderror
-</div>
-
-<div class="form-group checkbox">
+<div class="flex items-center gap-3">
     <input type="hidden" name="is_active" value="0">
 
     <input
@@ -68,8 +60,9 @@
         id="is_active"
         name="is_active"
         value="1"
+        class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
         @checked(old('is_active', $course->is_active))
     >
 
-    <label for="is_active">Active</label>
+    <label for="is_active" class="text-sm font-medium text-gray-700">Active</label>
 </div>

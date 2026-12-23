@@ -23,7 +23,7 @@ class StudentController extends Controller
 
         $searchTerm = trim($validated['search'] ?? '');
         $page = (int) ($validated['page'] ?? 1);
-        $pageSize = 10;
+        $pageSize = 5;
 
         $query = Student::query();
 
